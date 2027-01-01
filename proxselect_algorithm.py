@@ -324,7 +324,7 @@ class TransitSelectAlgorithm(QgsProcessingAlgorithm):
         'Authorization': schluessel,
         'Content-Type': 'application/json; charset=utf-8'
         }
-        call = requests.post(apilink, json=body, headers=headers)
+        call = requests.post(apilink, json=body, headers=headers, timeout=30)
         m = json.loads(call.text)
         srcLay = QgsProject.instance().mapLayersByName(srcLayName)[0]
         if call.ok:
