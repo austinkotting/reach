@@ -455,7 +455,7 @@ class TransitJoinAlgorithm(QgsProcessingAlgorithm):
         'Content-Type': 'application/json; charset=utf-8'
         }
 
-        call = requests.post(apilink, json=body, headers=headers)
+        call = requests.post(apilink, json=body, headers=headers, timeout=30)
         errorMessage = 'API Error: ' + str(call)
         m = json.loads(call.text)
 
